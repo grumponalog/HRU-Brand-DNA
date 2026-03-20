@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>High Road United — Brand DNA</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+
+    /* ── Reset ─────────────────────────────── */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    /* ── Vinyl Palette ──────────────────────── */
+    :root {
+      --cream:       #ECE8E2;
+      --teal-deep:   #0D5A67;
+      --teal:        #006778;
+      --teal-bright: #0097A7;
+      --teal-light:  #80C6C6;
+      --orange:      #DC8044;
+      --peach:       #FFBA7B;
+      --charcoal:    #333333;
+      --maroon:      #803038;
+      --white:       #ffffff;
+    }
+
+    /* ── Base ──────────────────────────────── */
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--teal-deep);
+      background: var(--cream);
+      font-size: 17px;
+      line-height: 1.65;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Warm gradient blob */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -20%;
+      right: -15%;
+      width: 70vw;
+      height: 70vw;
+      max-width: 900px;
+      max-height: 900px;
+      background: radial-gradient(ellipse at center,
+        rgba(220,128,68,0.25) 0%,
+        rgba(255,186,123,0.18) 25%,
+        rgba(220,128,68,0.08) 50%,
+        transparent 70%
+      );
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(40px);
+    }
+
+    /* ── Page Header ───────────────────────── */
+    .page-header {
+      position: relative;
+      z-index: 1;
+      padding: 48px 40px 56px;
+      text-align: center;
+    }
+    .vinyl-wordmark {
+      margin-bottom: 64px;
+      line-height: 0;
+    }
+    .vinyl-wordmark svg { height: 28px; width: auto; }
+
+    .hero-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--peach);
+      margin-bottom: 20px;
+    }
+    .hero-title {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(36px, 5.5vw, 56px);
+      color: var(--teal-deep);
+      letter-spacing: -1px;
+      line-height: 1.15;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: clamp(17px, 2.2vw, 21px);
+      color: var(--teal-deep);
+      max-width: 600px;
+      margin: 24px auto 0;
+      line-height: 1.6;
+      opacity: 0.75;
+    }
+
+    /* ── Container ─────────────────────────── */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 40px 100px;
+    }
+
+    /* ── Quick Nav ─────────────────────────── */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 72px;
+      padding: 20px 24px;
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+    }
+    .quick-nav a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--teal-deep);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(13,90,103,0.06);
+      transition: background 0.2s, color 0.2s;
+    }
+    .quick-nav a:hover {
+      background: var(--teal-deep);
+      color: var(--white);
+    }
+
+    /* ── Section Labels ────────────────────── */
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 300;
+      font-size: 16px;
+      text-transform: uppercase;
+      color: var(--teal-deep);
+      margin-top: 88px;
+      margin-bottom: 16px;
+      display: inline-block;
+      border-bottom: 2px solid var(--peach);
+      padding-bottom: 4px;
+    }
+    .section-label span { color: var(--peach); }
+    .section-label:first-child { margin-top: 0; }
+
+    /* ── Headings ──────────────────────────── */
+    h2 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(28px, 3.5vw, 38px);
+      font-weight: 400;
+      color: var(--teal-deep);
+      letter-spacing: -0.5px;
+      margin-bottom: 28px;
+      line-height: 1.2;
+    }
+    h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--teal-deep);
+      margin-top: 36px;
+      margin-bottom: 14px;
+    }
+    h4 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--teal-deep);
+      margin-bottom: 8px;
+    }
+
+    p { margin-bottom: 18px; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── Callouts ──────────────────────────── */
+    .callout {
+      background: rgba(13,90,103,0.05);
+      border-left: 4px solid var(--teal-light);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 22px;
+      margin: 24px 0;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .callout p { margin: 0; }
+    .callout strong { font-weight: 600; color: var(--teal-deep); }
+
+    .callout.warn {
+      background: rgba(220,128,68,0.06);
+      border-left-color: var(--orange);
+    }
+    .callout.warn strong { color: var(--orange); }
+
+    /* ── Hero Statement Boxes ──────────────── */
+    .statement-box {
+      background: var(--teal-deep);
+      border-radius: 16px;
+      padding: 36px 44px;
+      text-align: center;
+      margin: 14px 0;
+    }
+    .statement-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 14px;
+    }
+    .statement-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(17px, 2.2vw, 22px);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.55;
+    }
+
+    /* Support copy card */
+    .support-copy {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 18px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      font-size: 16px;
+    }
+
+    /* ── Value / Pillar Cards ──────────────── */
+    .value-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+
+    .value-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 26px 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      border-left: 4px solid var(--teal-deep);
+    }
+    .value-card h3 { margin-top: 0; margin-bottom: 8px; font-size: 17px; }
+    .value-card p  { font-size: 15px; margin: 0; opacity: 0.85; }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .pillar-card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 26px 26px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      border-left: 4px solid var(--teal-bright);
+    }
+    .pillar-card.full-width {
+      grid-column: 1 / -1;
+      border-left-color: var(--teal-deep);
+    }
+    .pillar-card h4 { font-size: 15.5px; color: var(--teal-deep); margin-bottom: 8px; }
+    .pillar-card p  { font-size: 14.5px; opacity: 0.85; margin: 0; }
+
+    /* ── Personality Block ─────────────────── */
+    .personality-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 24px 0;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+    }
+    .pcol { padding: 40px 20px; text-align: center; }
+    .pcol.a { background: var(--teal-deep); }
+    .pcol.b { background: var(--teal); }
+    .pcol.c { background: var(--charcoal); }
+
+    .pcol-pct {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 52px;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .pcol-attr {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.5;
+    }
+    .pcol-attr span {
+      display: block;
+      font-weight: 300;
+      opacity: 0.65;
+    }
+
+    /* ── Voice Blocks ──────────────────────── */
+    .voice-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .voice-block {
+      background: var(--white);
+      border-radius: 13px;
+      padding: 22px 30px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      font-size: 15.5px;
+    }
+    .voice-block p { margin: 0; }
+    .voice-block strong { color: var(--teal-deep); font-weight: 600; }
+
+    /* ── Headline Examples ─────────────────── */
+    .headline-examples { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+    .headline-item {
+      background: var(--white);
+      border-left: 4px solid var(--teal-bright);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 22px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .headline-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--peach);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 5px;
+    }
+    .headline-text {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--teal-deep);
+      line-height: 1.55;
+    }
+
+    /* ── Tagline Box ───────────────────────── */
+    .tagline-box {
+      background: var(--charcoal);
+      border-radius: 16px;
+      padding: 44px 48px;
+      text-align: center;
+      margin: 18px 0;
+    }
+    .tagline-quote {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      font-size: clamp(28px, 4vw, 44px);
+      color: var(--white);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    /* ── Motto Box ─────────────────────────── */
+    .motto-box {
+      background: var(--teal-deep);
+      border-radius: 16px;
+      padding: 52px 48px;
+      text-align: center;
+      margin: 20px 0;
+      box-shadow: 0 4px 24px rgba(13,90,103,0.18);
+    }
+    .motto-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(22px, 3.5vw, 38px);
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.35;
+    }
+
+    /* ── Naming Blocks ─────────────────────── */
+    .naming-block {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 26px 32px;
+      margin: 10px 0;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .naming-block h3 { margin-top: 0; margin-bottom: 8px; }
+    .naming-block p  { font-size: 15px; }
+
+    /* Company list */
+    .company-list { list-style: none; margin: 14px 0 0; padding: 0; }
+    .company-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--cream);
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .company-list li:last-child { border-bottom: none; }
+    .cdot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal-bright);
+      flex-shrink: 0;
+    }
+
+    /* Endorsement example */
+    .endorsement-example {
+      background: rgba(13,90,103,0.05);
+      border: 1px solid rgba(13,90,103,0.12);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-top: 18px;
+      text-align: center;
+    }
+    .e-company {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--teal-deep);
+      margin-bottom: 5px;
+    }
+    .e-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--teal-light);
+    }
+
+    /* ── Footer ────────────────────────────── */
+    .footer-bar {
+      background: var(--teal);
+      padding: 40px;
+      margin-top: 80px;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-wordmark { line-height: 0; }
+    .footer-wordmark svg { height: 24px; width: auto; }
+    .footer-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--teal-light);
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Responsive ────────────────────────── */
+    @media (max-width: 680px) {
+      .page-header { padding: 40px 24px 48px; }
+      .container { padding: 0 24px 80px; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .personality-block { grid-template-columns: 1fr; }
+      .statement-box { padding: 28px 24px; }
+      .motto-box { padding: 40px 24px; }
+      .footer-bar { padding: 32px 24px; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     PAGE HEADER
+══════════════════════════════════════════ -->
+<div class="page-header">
+
+  <div class="vinyl-wordmark">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 346" fill="none"><path d="M67.2911 5.50427L153.389 200.364C156.561 207.564 166.839 207.505 169.951 200.306L253.818 5.56281C255.227 2.22637 258.516 0.119141 262.099 0.119141H311.726C318.245 0.119141 322.591 6.79204 320.007 12.704L176.588 340.495C175.178 343.773 171.889 345.88 168.307 345.88H157.031C153.448 345.88 150.277 343.773 148.808 340.554L0.808551 12.821C-1.89304 6.85055 2.51172 0.119141 9.03077 0.119141H59.0101C62.5926 0.119141 65.8228 2.22636 67.2911 5.50427Z" fill="#0D5A67"/><path d="M449.203 9.12949V332.53C449.203 337.506 445.151 341.545 440.159 341.545H392.059C387.067 341.545 383.014 337.506 383.014 332.53V9.12949C383.014 4.15409 387.067 0.115234 392.059 0.115234H440.159C445.151 0.115234 449.203 4.15409 449.203 9.12949Z" fill="#0D5A67"/><path d="M589.735 3.27794L774.617 219.737C780.079 226.117 790.533 222.254 790.533 213.884V9.07281C790.533 4.09741 794.585 0.0585466 799.577 0.0585466H846.209C851.201 0.0585466 855.254 4.09741 855.254 9.07281V332.474C855.254 337.449 851.201 341.488 846.209 341.488H802.573C799.93 341.488 797.404 340.317 795.643 338.269L609.527 118.122C604.124 111.683 593.552 115.546 593.552 123.917V332.415C593.552 337.391 589.5 341.43 584.508 341.43H537.876C532.884 341.43 528.832 337.391 528.832 332.415V9.01426C528.832 4.03886 532.884 0 537.876 0H582.805C585.447 0 587.973 1.17069 589.676 3.16085L589.735 3.27794Z" fill="#0D5A67"/><path d="M990.851 3.80473L1063.74 104.191C1067.32 109.166 1074.72 109.166 1078.36 104.191L1152.18 3.74618C1153.89 1.40482 1156.59 0.0585466 1159.47 0.0585466H1215.55C1223.01 0.0585466 1227.24 8.54599 1222.78 14.4579L1105.96 169.925C1104.79 171.505 1104.14 173.378 1104.14 175.31V332.415C1104.14 337.391 1100.09 341.43 1095.1 341.43H1047C1042.01 341.43 1037.95 337.391 1037.95 332.415V174.841C1037.95 172.91 1037.31 170.978 1036.13 169.398L918.672 14.4579C914.15 8.54599 918.437 0 925.896 0H983.569C986.447 0 989.207 1.40482 990.91 3.74618L990.851 3.80473Z" fill="#0D5A67"/><path d="M1353.74 9.12949V280.962C1353.74 285.937 1357.79 289.976 1362.78 289.976H1510.96C1515.95 289.976 1520 294.015 1520 298.99V332.53C1520 337.506 1515.95 341.545 1510.96 341.545H1296.59C1291.6 341.545 1287.55 337.506 1287.55 332.53V9.12949C1287.55 4.15409 1291.6 0.115234 1296.59 0.115234H1344.69C1349.68 0.115234 1353.74 4.15409 1353.74 9.12949Z" fill="#0D5A67"/></svg>
+  </div>
+
+  <div class="hero-label">Prepared by Vinyl Marketing</div>
+  <h1 class="hero-title">High Road United<br>Brand DNA</h1>
+  <p class="hero-sub">Brand identity framework for stakeholder review. All content requires client confirmation before final production.</p>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     CONTENT
+══════════════════════════════════════════ -->
+<div class="container">
+
+  <!-- Note banner -->
+  <div class="callout warn" style="margin-bottom: 48px;">
+    <p><strong>Note to reviewers:</strong> This is a layout-stage Brand DNA document prepared for stakeholder review. All content is adapted from the OGI brand guide and elevated for the High Road United parent company. Items marked with a note require client confirmation before this document is finalized.</p>
+  </div>
+
+  <!-- Quick Nav -->
+  <nav class="quick-nav">
+    <a href="#vision"><span>01</span> Vision &amp; Mission</a>
+    <a href="#values"><span>02</span> Core Values</a>
+    <a href="#tagline"><span>03</span> Tagline</a>
+    <a href="#usp"><span>04</span> USP &amp; Elevator Pitch</a>
+    <a href="#motto"><span>05</span> Motto</a>
+    <a href="#pillars"><span>06</span> Messaging Pillars</a>
+    <a href="#personality"><span>07</span> Brand Personality</a>
+    <a href="#voice"><span>08</span> Voice &amp; Tone</a>
+    <a href="#naming"><span>09</span> Naming Convention</a>
+  </nav>
+
+  <!-- ─────────────────────────────────────────
+       01  VISION & MISSION
+  ───────────────────────────────────────── -->
+  <div id="vision">
+    <div class="section-label"><span>01 ·</span> Vision &amp; Mission</div>
+    <h2>Vision &amp; Mission</h2>
+
+    <div class="statement-box">
+      <div class="statement-label">Vision</div>
+      <div class="statement-text">Be the family of companies our people are proud to call home.</div>
+    </div>
+
+    <div class="statement-box" style="background: var(--teal);">
+      <div class="statement-label">Mission</div>
+      <div class="statement-text">To be the first-choice organization for our associates, our communities, and the families we serve.</div>
+    </div>
+
+    <div class="support-copy">
+      <p>High Road United's vision and mission are inspired by the values that have always driven the Bartley family of companies. As High Road United grows to encompass new companies and communities, these statements serve as the unifying north star, reminding every associate, at every company, what they're building together.</p>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       02  CORE VALUES
+  ───────────────────────────────────────── -->
+  <div id="values">
+    <div class="section-label"><span>02 ·</span> Core Values</div>
+    <h2>Core Values</h2>
+
+    <div class="value-list">
+
+      <div class="value-card">
+        <h3>Caring to Earn Trust</h3>
+        <p>We earn associate and community trust by caring to understand their needs and then responding to those needs. We want associates across all High Road United companies to be responsive when communicating with each other and those we serve. We want our workplaces to reflect the care we have for one another and for the communities in which we live and work.</p>
+      </div>
+
+      <div class="value-card">
+        <h3>Honoring Our Commitments</h3>
+        <p>We honor our commitments with integrity, character, excellence, and in agreement with biblical principles. We want associates to be truthful, dependable, and genuine with each other and the people we serve. If we make a mistake, we will work tirelessly to make it right. This principle is best summarized by our motto: "Make It Right and Ship When Promised."</p>
+      </div>
+
+      <div class="value-card">
+        <h3>Working With Passion</h3>
+        <p>We want associates to be passionate about their work and to be detailed and thorough while delivering excellent results. We will do this by working together to deliver high-quality outcomes in everything we do, and have fun along the way.</p>
+      </div>
+
+      <div class="value-card">
+        <h3>Sustaining Our Future</h3>
+        <p>We want all associates to take part in caring for company resources and protecting profitability. Profit enables us to invest in our associates, make improvements that better serve our communities, provide resources to sustain our future, and care for the places we call home. We view associates as stakeholders and our communities as partners.</p>
+      </div>
+
+      <div class="value-card">
+        <h3>Transforming Ourselves</h3>
+        <p>We will transform ourselves by developing and implementing new approaches and innovative solutions that support the needs of our associates and the communities we serve. We want all associates to learn and challenge themselves by offering new ideas aimed at keeping our companies and our people a step ahead.</p>
+      </div>
+
+    </div>
+
+    <div class="callout warn">
+      <p><strong>Note:</strong> These five core values carry over from Ohio Gratings, Inc. and apply company-wide across all High Road United entities. "The OGI Experience" has been removed as a standalone value; it now lives within the Naming Convention section as an Ohio Gratings-specific sub-brand element.</p>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       03  TAGLINE
+  ───────────────────────────────────────── -->
+  <div id="tagline">
+    <div class="section-label"><span>03 ·</span> Tagline</div>
+    <h2>Tagline</h2>
+
+    <div class="tagline-box">
+      <div class="tagline-quote">"United in Purpose"</div>
+    </div>
+
+    <div class="support-copy">
+      <p>The tagline can be used as a headline, part of a subhead, or in body copy. It appears in its primary form within the tagline logo lockup and should be treated with the same care as the High Road United wordmark.</p>
+    </div>
+
+    <h3>Usage Examples</h3>
+    <div class="headline-examples">
+      <div class="headline-item">
+        <div class="headline-text">"Nine companies. One mission. United in Purpose."</div>
+      </div>
+      <div class="headline-item">
+        <div class="headline-text">"We build careers, not just companies. High Road United: United in Purpose."</div>
+      </div>
+      <div class="headline-item">
+        <div class="headline-text">"Whatever the role, whatever the company, we show up with the same values, every day. That's what it means to be United in Purpose."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       04  USP & ELEVATOR PITCH
+  ───────────────────────────────────────── -->
+  <div id="usp">
+    <div class="section-label"><span>04 ·</span> USP &amp; Elevator Pitch</div>
+    <h2>USP &amp; Elevator Pitch</h2>
+
+    <h3>Unique Selling Proposition</h3>
+    <div class="naming-block">
+      <p>High Road United is a family of locally rooted companies headquartered in Stark County, Ohio, united by a shared commitment to integrity, craftsmanship, and community. While each company brings its own expertise, every team member operates under the same values, the same standard of care, and the same promise: to take the high road, in how we work, how we lead, and how we show up for the people and places that matter.</p>
+    </div>
+
+    <h3>Elevator Pitch</h3>
+    <div class="naming-block">
+      <p>High Road United is a family of companies brought together by a common set of values and a shared belief that great work starts with great people. Headquartered in Stark County, Ohio, our companies span multiple industries and multiple regions, but we're united by one mission: to be the kind of employer people are proud to work for.</p>
+      <br>
+      <p>We invest in our associates, we're committed to our communities, and we believe that doing right by people is how you build companies that last. If you're looking for more than a job, a place to grow, belong, and make a difference, High Road United is where that starts.</p>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       05  MOTTO
+  ───────────────────────────────────────── -->
+  <div id="motto">
+    <div class="section-label"><span>05 ·</span> Motto</div>
+    <h2>Motto</h2>
+
+    <div class="motto-box">
+      <div class="motto-text">Make It Right &amp;<br>Ship When Promised</div>
+    </div>
+
+    <div class="support-copy">
+      <p>This motto was forged at Ohio Gratings, Inc. and has proven to be the clearest possible expression of how High Road United companies operate. It is not aspirational language; it is an operating standard. Every associate, at every company in the family, is expected to live it.</p>
+      <br>
+      <p>It means: own your work, keep your word, and if something goes wrong, make it right without excuses.</p>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       06  MESSAGING PILLARS
+  ───────────────────────────────────────── -->
+  <div id="pillars">
+    <div class="section-label"><span>06 ·</span> Messaging Pillars</div>
+    <h2>Messaging Pillars</h2>
+
+    <p>These five pillars define how High Road United communicates its identity, both internally to associates and externally to potential employees and the communities where our companies operate. They are written to apply across all companies in the HRU family regardless of industry.</p>
+
+    <div class="pillars-grid">
+
+      <div class="pillar-card">
+        <h4>Collaborative</h4>
+        <p>We are a family organization, both literally and figuratively. High Road United creates an environment across all of its companies where team members are recognized as integral pieces of the whole, and where the strength of one company lifts all the others.</p>
+      </div>
+
+      <div class="pillar-card">
+        <h4>Reliable</h4>
+        <p>High Road United companies do what they say they are going to do. Our associates show up, follow through, and deliver, because our reputation is built one promise kept at a time.</p>
+      </div>
+
+      <div class="pillar-card">
+        <h4>Exceptional</h4>
+        <p>We hold ourselves to a high standard across every company under the High Road United umbrella. We don't settle for adequate. We pursue excellence in our work, our culture, and our care for the people we serve.</p>
+      </div>
+
+      <div class="pillar-card">
+        <h4>Community-Centered</h4>
+        <p>High Road United is rooted in the communities where our companies live and work. Whether that's Stark County, Baltimore, or Alabama, we hire locally, invest locally, and take pride in making every community we're part of a better place to work and live.</p>
+      </div>
+
+      <div class="pillar-card full-width">
+        <h4>The High Road Experience</h4>
+        <p>Being part of a High Road United company means more than a paycheck. It means working somewhere that cares about your growth, stands behind its values, and treats every associate as a stakeholder in something worth building.</p>
+      </div>
+
+    </div>
+
+    <div class="callout warn">
+      <p><strong>Note:</strong> OGI's "Innovative" pillar and "The OGI Experience" pillar have been intentionally replaced. "Innovative" does not apply equally across all HRU companies. "The High Road Experience" is the HRU-level equivalent and should be used in all parent-company contexts.</p>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       07  BRAND PERSONALITY
+  ───────────────────────────────────────── -->
+  <div id="personality">
+    <div class="section-label"><span>07 ·</span> Brand Personality</div>
+    <h2>Brand Personality Keywords</h2>
+
+    <p>The primary personality attributes that should shine through all of High Road United's messaging are approachability and authenticity. High Road United is nothing if it is not willing to be a real presence in the community, open to honest dialogue, humble about what it doesn't know, and genuine in everything it does.</p>
+
+    <p>A strong component of HRU's personality is the confidence the family of companies carries in its people and its values. This confidence should never sound arrogant, but it should be unmistakable. We know who we are and what we stand for.</p>
+
+    <p>The final component is being grounded and direct. High Road United speaks plainly, respects people's time, and says what it means. This style of communication reflects the blue-collar roots of the companies that make up this family.</p>
+
+    <div class="personality-block">
+      <div class="pcol a">
+        <div class="pcol-pct">50%</div>
+        <div class="pcol-attr">Approachable<span>Authentic</span></div>
+      </div>
+      <div class="pcol b">
+        <div class="pcol-pct">25%</div>
+        <div class="pcol-attr">Confident<span>Determined</span></div>
+      </div>
+      <div class="pcol c">
+        <div class="pcol-pct">25%</div>
+        <div class="pcol-attr">Grounded<span>Direct</span></div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <p><strong>Note:</strong> OGI's "Edgy / Direct" pairing has been adjusted to "Grounded / Direct" for HRU. The directness remains; it's part of the Bartley DNA. But "edgy" doesn't translate as well to a parent company representing multiple industries and a broader community audience. "Grounded" better reflects HRU's blue-collar roots and regional presence.</p>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       08  VOICE & TONE
+  ───────────────────────────────────────── -->
+  <div id="voice">
+    <div class="section-label"><span>08 ·</span> Brand Voice &amp; Tone</div>
+    <h2>Brand Voice &amp; Tone</h2>
+
+    <div class="voice-list">
+      <div class="voice-block">
+        <p><strong>Our voice and tonality are rooted in our core values and our reason for being.</strong> Straightforward, genuine, and community-minded, the words and imagery used to represent High Road United should evoke trust, belonging, and pride, all while embodying our five core values.</p>
+      </div>
+      <div class="voice-block">
+        <p><strong>Messaging should be positive, direct, and human.</strong> We are not a faceless holding company. We are a family of companies made up of real people who work hard and care about each other and the communities where we live.</p>
+      </div>
+      <div class="voice-block">
+        <p><strong>Tone should always be genuine and community-minded,</strong> consistently reflecting the values and character that make each High Road United company worth working for.</p>
+      </div>
+      <div class="voice-block">
+        <p><strong>High Road United communicates confidently.</strong> Use a present-tense, active voice when writing for the brand, maintaining a positive, approachable tone. Keep text short and to-the-point. Ensure all materials are reviewed for clarity, relevance, and conciseness.</p>
+      </div>
+      <div class="voice-block">
+        <p><strong>Everything should reflect our commitment to excellence:</strong> whether it be a job posting, an internal newsletter, a handshake at a community event, or a poster on the break room wall. We want to live up to our motto in all that we do.</p>
+      </div>
+    </div>
+
+    <h3>Messaging Headline Examples</h3>
+    <div class="headline-examples">
+      <div class="headline-item">
+        <div class="headline-num">Example 01</div>
+        <div class="headline-text">"Nine companies. One set of values. Endless opportunity."</div>
+      </div>
+      <div class="headline-item">
+        <div class="headline-num">Example 02</div>
+        <div class="headline-text">"We didn't just build companies. We built careers."</div>
+      </div>
+      <div class="headline-item">
+        <div class="headline-num">Example 03</div>
+        <div class="headline-text">"Good work, done right, by people who care. That's what High Road United looks like."</div>
+      </div>
+      <div class="headline-item">
+        <div class="headline-num">Example 04</div>
+        <div class="headline-text">"Wherever the road takes you, start here."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       09  NAMING CONVENTION
+  ───────────────────────────────────────── -->
+  <div id="naming">
+    <div class="section-label"><span>09 ·</span> Naming Convention</div>
+    <h2>Naming Convention</h2>
+
+    <div class="naming-block">
+      <h3>High Road United</h3>
+      <p>"High Road United" should be used in the first reference in all external writing. After the first instance, subsequent references may use "High Road United" in full, or "HRU" in internal writing only. Always write the name in title case, never all caps in running text.</p>
+    </div>
+
+    <div class="naming-block">
+      <h3>HRU</h3>
+      <p>The abbreviation "HRU" is for internal writing only. It is not to be used on external documents, public-facing materials, or external communications. When abbreviated, the letters must always appear in all caps (not "Hru").</p>
+    </div>
+
+    <div class="naming-block">
+      <h3>"A High Road United Company"</h3>
+      <p>Each operating company within the High Road United family should be identified externally using the endorsement line: "A High Road United Company." This line appears beneath or alongside the operating company's primary logo in recruiting contexts, community-facing materials, and internal onboarding documents.</p>
+      <br>
+      <p>This endorsement is required on job postings, careers pages, career fair booth materials, and internal onboarding materials. See the Brand Deployment Strategy document for the full endorsement matrix.</p>
+
+      <div class="endorsement-example">
+        <div class="e-company">[Company Name]</div>
+        <div class="e-line">A High Road United Company</div>
+      </div>
+    </div>
+
+    <div class="naming-block">
+      <h3>Family of Companies</h3>
+      <p>The High Road United family currently includes the following companies:</p>
+      <ul class="company-list">
+        <li><span class="cdot"></span> Ohio Gratings, Inc. (OGI)</li>
+        <li><span class="cdot"></span> KADEE</li>
+        <li><span class="cdot"></span> Traction Safety Products (TSP)</li>
+        <li><span class="cdot"></span> WACO</li>
+        <li><span class="cdot"></span> Frontier</li>
+        <li><span class="cdot"></span> PCI</li>
+        <li><span class="cdot"></span> KABAR Products</li>
+        <li><span class="cdot"></span> Seifert Tech</li>
+        <li><span class="cdot"></span> Seifert Engineering</li>
+      </ul>
+    </div>
+
+    <div class="callout warn">
+      <p><strong>Note:</strong> Confirm full legal names, external preferred names, and any approved abbreviations for each company above before this document goes to final.</p>
+    </div>
+
+    <p style="margin-top: 24px; font-size: 16px;">Each company's individual brand and name will carry its own identity. High Road United does not replace those identities; it endorses and strengthens them.</p>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<div class="footer-bar">
+  <div class="footer-inner">
+    <div class="footer-wordmark">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 346" fill="none"><path d="M67.2911 5.50427L153.389 200.364C156.561 207.564 166.839 207.505 169.951 200.306L253.818 5.56281C255.227 2.22637 258.516 0.119141 262.099 0.119141H311.726C318.245 0.119141 322.591 6.79204 320.007 12.704L176.588 340.495C175.178 343.773 171.889 345.88 168.307 345.88H157.031C153.448 345.88 150.277 343.773 148.808 340.554L0.808551 12.821C-1.89304 6.85055 2.51172 0.119141 9.03077 0.119141H59.0101C62.5926 0.119141 65.8228 2.22636 67.2911 5.50427Z" fill="#ECE8E2"/><path d="M449.203 9.12949V332.53C449.203 337.506 445.151 341.545 440.159 341.545H392.059C387.067 341.545 383.014 337.506 383.014 332.53V9.12949C383.014 4.15409 387.067 0.115234 392.059 0.115234H440.159C445.151 0.115234 449.203 4.15409 449.203 9.12949Z" fill="#ECE8E2"/><path d="M589.735 3.27794L774.617 219.737C780.079 226.117 790.533 222.254 790.533 213.884V9.07281C790.533 4.09741 794.585 0.0585466 799.577 0.0585466H846.209C851.201 0.0585466 855.254 4.09741 855.254 9.07281V332.474C855.254 337.449 851.201 341.488 846.209 341.488H802.573C799.93 341.488 797.404 340.317 795.643 338.269L609.527 118.122C604.124 111.683 593.552 115.546 593.552 123.917V332.415C593.552 337.391 589.5 341.43 584.508 341.43H537.876C532.884 341.43 528.832 337.391 528.832 332.415V9.01426C528.832 4.03886 532.884 0 537.876 0H582.805C585.447 0 587.973 1.17069 589.676 3.16085L589.735 3.27794Z" fill="#ECE8E2"/><path d="M990.851 3.80473L1063.74 104.191C1067.32 109.166 1074.72 109.166 1078.36 104.191L1152.18 3.74618C1153.89 1.40482 1156.59 0.0585466 1159.47 0.0585466H1215.55C1223.01 0.0585466 1227.24 8.54599 1222.78 14.4579L1105.96 169.925C1104.79 171.505 1104.14 173.378 1104.14 175.31V332.415C1104.14 337.391 1100.09 341.43 1095.1 341.43H1047C1042.01 341.43 1037.95 337.391 1037.95 332.415V174.841C1037.95 172.91 1037.31 170.978 1036.13 169.398L918.672 14.4579C914.15 8.54599 918.437 0 925.896 0H983.569C986.447 0 989.207 1.40482 990.91 3.74618L990.851 3.80473Z" fill="#ECE8E2"/><path d="M1353.74 9.12949V280.962C1353.74 285.937 1357.79 289.976 1362.78 289.976H1510.96C1515.95 289.976 1520 294.015 1520 298.99V332.53C1520 337.506 1515.95 341.545 1510.96 341.545H1296.59C1291.6 341.545 1287.55 337.506 1287.55 332.53V9.12949C1287.55 4.15409 1291.6 0.115234 1296.59 0.115234H1344.69C1349.68 0.115234 1353.74 4.15409 1353.74 9.12949Z" fill="#ECE8E2"/></svg>
+    </div>
+    <div class="footer-meta">High Road United · Brand DNA · Draft v2.1 · Vinyl Marketing</div>
+  </div>
+</div>
+
+</body>
+</html>
